@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IMNCI Interactive Module</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { padding: 1rem; text-align: center; }
+    nav { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+    button.tab-btn { padding: 0.5rem 1rem; border: 1px solid #ccc; background: #f5f5f5; cursor: pointer; border-radius: 4px; }
+    button.tab-btn.active { font-weight: bold; border-bottom: 2px solid #333; }
+    section { display: none; max-width: 900px; margin: 0 auto; padding: 0 1rem 2rem; }
+    section.active { display: block; }
+    .card { border: 1px solid #ddd; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; }
+    .question { margin: 0.5rem 0; }
+    .result { font-weight: bold; margin-top: 0.5rem; }
+    .flow-step { margin: 0.3rem 0; }
+    .badge { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: bold; }
+    .pink { background: #ffe0e6; }
+    .yellow { background: #fff7cc; }
+    .green { background: #ddf8dd; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>IMNCI Interactive Learning Module</h1>
+    <p>Integrated Management of Neonatal and Childhood Illness – Quick Revision Tool</p>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" data-target="overview">Overview</button>
+    <button class="tab-btn" data-target="infant">0–2 Months</button>
+    <button class="tab-btn" data-target="child">2–59 Months</button>
+    <button class="tab-btn" data-target="flow">Colour Classification Helper</button>
+    <button class="tab-btn" data-target="quiz">Quick Quiz</button>
+  </nav>
+
+  <section id="overview" class="active">
+    <div class="card">
+      <h2>Rationale and Components</h2>
+      <ul>
+        <li>Major causes of under‑5 deaths: pneumonia, diarrhoea, malaria, measles and neonatal conditions.</li>
+        <li>Children often present with multiple symptoms – IMNCI uses an integrated, syndromic approach.</li>
+        <li>Three pillars: case management skills, health system support, and improved family/community practices.</li>
+        <li>Indian IMNCI includes a strong neonatal component and links with RMNCH+A and FBNC.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="infant">
+    <div class="card">
+      <h2>Young Infant (0–2 months): Danger Signs Checklist</h2>
+      <p>Tick all that are present in the infant:</p>
+      <div class="question"><label><input type="checkbox" class="infant-sign" value="feeding"> Not able to feed / poor feeding</label></div>
+      <div class="question"><label><input type="checkbox" class="infant-sign" value="convulsions"> History of convulsions</label></div>
+      <div class="question"><label><input type="checkbox" class="infant-sign" value="fast-breathing"> Fast breathing</label></div>
+      <div class="question"><label><input type="checkbox" class="infant-sign" value="chest"> Severe chest indrawing</label></div>
+      <div class="question"><label><input type="checkbox" class="infant-sign" value="fever"> Fever or low body temperature</label></div>
+      <div class="question"><label><input type="checkbox" class="infant-sign" value="lethargy"> Lethargic or unconscious</label></div>
+
+      <button onclick="classifyInfant()">Classify Young Infant</button>
+      <div id="infant-result" class="result"></div>
+    </div>
+  </section>
+
+  <section id="child">
+    <div class="card">
+      <h2>Child (2–59 months): General Danger Signs</h2>
+      <p>Tick if present in the child:</p>
+      <div class="question"><label><input type="checkbox" class="child-sign" value="drink"> Not able to drink or breastfeed</label></div>
+      <div class="question"><label><input type="checkbox" class="child-sign" value="vomit"> Vomits everything</label></div>
+      <div class="question"><label><input type="checkbox" class="child-sign" value="convulsions"> History of convulsions</label></div>
+      <div class="question"><label><input type="checkbox" class="child-sign" value="lethargy"> Lethargic or unconscious</label></div>
+
+      <h3>Respiratory Assessment</h3>
+      <p>Enter respiratory rate and chest indrawing to help classify pneumonia.</p>
+      <label>Age (months): <input type="number" id="age-months" min="2" max="59" value="12"></label><br>
+      <label>Respiratory rate (per minute): <input type="number" id="rr" value="50"></label><br>
+      <label><input type="checkbox" id="chest-indrawing"> Chest indrawing present</label><br>
+
+      <button onclick="classifyChild()">Classify Child</button>
+      <div id="child-result" class="result"></div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="card">
+      <h2>Simple Colour Classification Helper</h2>
+      <p>Use this logic while viewing IMNCI charts:</p>
+      <div class="flow-step">1. Any general danger sign? ➜ <span class="badge pink">PINK</span> (Urgent referral)</div>
+      <div class="flow-step">2. No danger sign, but severe symptom (e.g., severe pneumonia, severe dehydration) ➜ <span class="badge pink">PINK</span></div>
+      <div class="flow-step">3. Moderate illness (pneumonia, some dehydration, ear infection, local infection) ➜ <span class="badge yellow">YELLOW</span> (Treat at facility)</div>
+      <div class="flow-step">4. Mild illness or no apparent disease ➜ <span class="badge green">GREEN</span> (Home care + counselling)</div>
+      <p>Remember: When in doubt, choose the more severe classification.</p>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="card">
+      <h2>Quick Quiz (5 Questions)</h2>
+      <ol>
+        <li>
+          A 40‑day‑old infant has fever and is not feeding well. Which colour classification is most appropriate?<br>
+          <label><input type="radio" name="q1" value="green"> Green</label><br>
+          <label><input type="radio" name="q1" value="yellow"> Yellow</label><br>
+          <label><input type="radio" name="q1" value="pink"> Pink</label>
+        </li>
+        <li>
+          Which of the following is <strong>not</strong> a general danger sign in a 2‑year‑old child?<br>
+          <label><input type="radio" name="q2" value="a"> Not able to drink</label><br>
+          <label><input type="radio" name="q2" value="b"> Vomits everything</label><br>
+          <label><input type="radio" name="q2" value="c"> Mild cough for 1 day</label><br>
+          <label><input type="radio" name="q2" value="d"> Convulsions</label>
+        </li>
+        <li>
+          IMNCI in India includes special focus on:<br>
+          <label><input type="radio" name="q3" value="a"> Only children &gt; 1 year</label><br>
+          <label><input type="radio" name="q3" value="b"> Neonates and young infants</label><br>
+          <label><input type="radio" name="q3" value="c"> Adults with chronic diseases only</label>
+        </li>
+        <li>
+          A key pillar of IMNCI strategy is:<br>
+          <label><input type="radio" name="q4" value="a"> Building tertiary care hospitals only</label><br>
+          <label><input type="radio" name="q4" value="b"> Improving case management skills of health workers</label><br>
+          <label><input type="radio" name="q4" value="c"> Reducing home visits</label>
+        </li>
+        <li>
+          For a GREEN classified child, the main action is:<br>
+          <label><input type="radio" name="q5" value="a"> Immediate referral</label><br>
+          <label><input type="radio" name="q5" value="b"> Hospital admission and IV drugs</label><br>
+          <label><input type="radio" name="q5" value="c"> Home care, counselling and follow‑up</label>
+        </li>
+      </ol>
+      <button onclick="gradeQuiz()">Check Answers</button>
+      <div id="quiz-result" class="result"></div>
+    </div>
+  </section>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.getAttribute('data-target')).classList.add('active');
+      });
+    });
+
+    function classifyInfant() {
+      const signs = document.querySelectorAll('.infant-sign:checked');
+      const result = document.getElementById('infant-result');
+      if (signs.length > 0) {
+        result.innerHTML = "At least one danger sign present – classify as <span class='badge pink'>PINK</span>: Possible serious bacterial infection. Give pre‑referral treatment and refer urgently.";
+      } else {
+        result.innerHTML = "No listed danger sign – classification will depend on local signs (e.g., umbilical infection, jaundice). Likely <span class='badge yellow'>YELLOW</span> or <span class='badge green'>GREEN</span> based on IMNCI chart.";
+      }
+    }
+
+    function classifyChild() {
+      const danger = document.querySelectorAll('.child-sign:checked');
+      const age = parseInt(document.getElementById('age-months').value || "0", 10);
+      const rr = parseInt(document.getElementById('rr').value || "0", 10);
+      const chest = document.getElementById('chest-indrawing').checked;
+      const result = document.getElementById('child-result');
+
+      if (danger.length > 0) {
+        result.innerHTML = "General danger sign present – classify as <span class='badge pink'>PINK</span> and refer urgently.";
+        return;
+      }
+
+      // simple RR cut‑offs (illustrative; always follow official chart)
+      let fast = false;
+      if (age < 12 && rr >= 50) fast = true;
+      else if (age >= 12 && rr >= 40) fast = true;
+
+      if (chest || (fast && age > 0)) {
+        result.innerHTML = "Fast breathing / chest indrawing – pneumonia spectrum. If chest indrawing or other severe signs, treat as severe pneumonia (<span class='badge pink'>PINK</span>); otherwise pneumonia (<span class='badge yellow'>YELLOW</span>).";
+      } else {
+        result.innerHTML = "No danger sign and no fast breathing – likely <span class='badge green'>GREEN</span> for respiratory symptom. Provide home care advice and follow up.";
+      }
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      if (document.querySelector('input[name="q1"]:checked')?.value === 'pink') score++;
+      if (document.querySelector('input[name="q2"]:checked')?.value === 'c') score++;
+      if (document.querySelector('input[name="q3"]:checked')?.value === 'b') score++;
+      if (document.querySelector('input[name="q4"]:checked')?.value === 'b') score++;
+      if (document.querySelector('input[name="q5"]:checked')?.value === 'c') score++;
+
+      const result = document.getElementById('quiz-result');
+      result.textContent = "Your score: " + score + "/5. " + (score === 5 ? "Excellent revision!" : "Revise the IMNCI charts once more and try again.");
+    }
+  </script>
+</body>
+</html>

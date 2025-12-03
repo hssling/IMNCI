@@ -1,0 +1,52 @@
+﻿PPTX Presentation Outline: Integrated Management of Neonatal and Childhood Illness (IMNCI)
+
+Slide 1: Title Slide
+- Title + subtitle + presenter/date.
+
+Slide 2: Agenda
+- Overview of modules, assessment pieces, SDL mention.
+
+Slide 3: Why IMNCI
+- Rationale, targets, SDG linkage.
+
+Slide 4: IMNCI Strategy Pillars
+- Case management, system strengthening, family practices, color codes.
+
+Slide 5: Assessment Flow
+- Five-step sequence, recording form reminder.
+
+Slide 6: Classification Snapshot
+- Red/Yellow/Green definitions + common conditions.
+
+Slide 7: Treatment Packages
+- Pneumonia, diarrhea, malaria, measles, SAM.
+
+Slide 8: Follow-up & Documentation
+- Follow-up timings + digital capture.
+
+Slide 9: IMNCI in India 2025
+- Coverage, trained workforce, mortality reduction.
+
+Slide 10: Impact Chart
+- Column chart comparing pre/post mortality.
+
+Slide 11: Module Alignment
+- Map slides/resources to Modules 1–4.
+
+Slide 12: Group Exercise Highlights
+- Scenarios, resources, rubric.
+
+Slide 13: SDL Overview
+- Tasks, evidence, rubrics.
+
+Slide 14: Implementation Challenges
+- Training, supplies, supervision, community.
+
+Slide 15: Catalysts & Successes
+- Kerala, Rajasthan, digital pilots, ASHA mentoring.
+
+Slide 16: Assessment Toolkit
+- MCQ, OSCE, peer feedback, SDL rubric.
+
+Slide 17: Call to Action + Resources
+- Key actions + reference list + Q&A.
